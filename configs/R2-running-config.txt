@@ -1,0 +1,165 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname R2
+!
+!
+!
+enable secret 5 $1$mERr$f9vsRkoZ8pLpLrJBRy6lP0
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username admin privilege 15 secret 5 $1$mERr$/1sk3llUir5eUbWZ.ktWU/
+!
+!
+license udi pid CISCO1941/K9 sn FTX1524PR93-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name comptasoft.net
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.62.10.252 255.255.255.0
+ standby 10 ip 10.62.10.254
+ standby 10 preempt
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.62.20.252 255.255.255.0
+ ip access-group PROTECT-SERVERS out
+ standby 20 ip 10.62.20.254
+ standby 20 preempt
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.62.30.252 255.255.255.0
+ standby 30 ip 10.62.30.254
+ standby 30 preempt
+!
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 10.62.40.252 255.255.255.0
+ standby 40 ip 10.62.40.254
+ standby 40 preempt
+!
+interface GigabitEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 10.62.50.252 255.255.255.0
+ ip helper-address 10.62.20.11
+ standby 50 ip 10.62.50.254
+ standby 50 preempt
+!
+interface GigabitEthernet0/0.60
+ encapsulation dot1Q 60
+ ip address 10.62.60.252 255.255.255.0
+ standby 60 ip 10.62.60.254
+ standby 60 preempt
+!
+interface GigabitEthernet0/0.100
+ encapsulation dot1Q 100
+ ip address 10.62.100.252 255.255.255.0
+ ip helper-address 10.62.20.11
+ standby 100 ip 10.62.100.254
+ standby 100 preempt
+!
+interface GigabitEthernet0/0.110
+ encapsulation dot1Q 110
+ ip address 10.62.110.252 255.255.255.0
+ ip helper-address 10.62.20.11
+ standby 110 ip 10.62.110.254
+ standby 110 preempt
+!
+interface GigabitEthernet0/0.120
+ encapsulation dot1Q 120
+ ip address 10.62.120.252 255.255.255.0
+ ip helper-address 10.62.20.11
+ standby 120 ip 10.62.120.254
+ standby 120 preempt
+!
+interface GigabitEthernet0/0.130
+ encapsulation dot1Q 130
+ ip address 10.62.130.252 255.255.255.0
+ ip helper-address 10.62.20.11
+ standby 130 ip 10.62.130.254
+ standby 130 preempt
+!
+interface GigabitEthernet0/1
+ description Vers INTERNET (ISP)
+ ip address 203.0.113.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.6 
+!
+ip flow-export version 9
+!
+!
+ip access-list standard SSH-ACCESS
+ remark Autoriser uniquement le VLAN IT (Sandra/Thomas)
+ permit 10.62.40.0 0.0.0.255
+ip access-list extended PROTECT-SERVERS
+ permit udp any host 10.62.20.10 eq domain
+ permit tcp any host 10.62.20.10 eq domain
+ permit tcp any host 10.62.20.12 eq www
+ permit tcp any host 10.62.20.12 eq 443
+ permit tcp any host 10.62.20.13 eq smtp
+ permit tcp any host 10.62.20.13 eq pop3
+ permit icmp any 10.62.20.0 0.0.0.255
+ deny ip any 10.62.20.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class SSH-ACCESS in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+!
+!
+!
+end
+
